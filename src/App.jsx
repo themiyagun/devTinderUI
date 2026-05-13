@@ -1,9 +1,9 @@
 import { BrowserRouter, Route, Routes } from "react-router";
-import NabBar from "./NabBar";
-import Body from "./Body";
-import Profile from "./Profile";
-import Login from "./Login";
-import Feed from "./Feed";
+import NabBar from "./components/NabBar";
+import Body from "./components/Body";
+import Profile from "./components/Profile";
+import Login from "./components/Login";
+import Feed from "./components/Feed";
 function App() {
   return (
     <>
