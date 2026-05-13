@@ -7,7 +7,9 @@ function Body() {
   return (
     <div>
       <NabBar />
+
       <Outlet />
+
       <Footer />
     </div>
   );
