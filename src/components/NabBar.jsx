@@ -25,7 +25,7 @@ const NabBar = () => {
     }
   };
   return (
-    <div className="navbar fixed bg-base-300 shadow-sm">
+    <div className="navbar sticky bg-base-300 shadow-sm ">
       <div className="flex-1">
         <Link to="/" className="btn btn-ghost text-xl">
           daisyUI
