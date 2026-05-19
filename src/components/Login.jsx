@@ -24,7 +24,7 @@ const Login = () => {
       );
 
       dispatch(addUser(res.data.data));
-      navigate("/");
+      navigate("/feed");
 
       // console.log(res.data);
     } catch (error) {
