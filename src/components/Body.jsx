@@ -10,9 +10,10 @@ import { addUser } from "../utils/userSlice";
 function Body() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const user = useSelector((store) => store.user);
+  const userData = useSelector((store) => store.user);
 
   const fetchUser = async () => {
+    if (userData) return;
     try {
       const res = await axios.get(BASE_URL + "/profile/view", {
         withCredentials: true,
@@ -28,9 +29,7 @@ function Body() {
   };
 
   useEffect(() => {
-    // if (!user) {
     fetchUser();
-    // }
   }, []);
   return (
     <div>

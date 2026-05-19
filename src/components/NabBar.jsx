@@ -1,10 +1,29 @@
+import axios from "axios";
 import React from "react";
-import { useSelector } from "react-redux";
-import { Link } from "react-router";
+import { useDispatch, useSelector } from "react-redux";
+import { Link, useNavigate } from "react-router";
+import { BASE_URL } from "../utils/constants";
+import { removeUser } from "../utils/userSlice";
 
 const NabBar = () => {
   const user = useSelector((store) => store.user);
-  console.log(user);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  // console.log(user);
+  const handleLogout = async () => {
+    try {
+      const res = await axios.post(
+        BASE_URL + "/logout",
+        {},
+        { withCredentials: true },
+      );
+
+      dispatch(removeUser());
+      navigate("/login");
+    } catch (error) {
+      console.error(error);
+    }
+  };
   return (
     <div className="navbar fixed bg-base-300 shadow-sm">
       <div className="flex-1">
@@ -40,7 +59,7 @@ const NabBar = () => {
                   <a>Settings</a>
                 </li>
                 <li>
-                  <Link>Logout</Link>
+                  <a onClick={handleLogout}>Logout</a>
                 </li>
               </ul>
             </div>
