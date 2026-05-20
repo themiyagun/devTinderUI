@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router";
 import { BASE_URL } from "../utils/constants";
 import { removeUser } from "../utils/userSlice";
+import { removeFeed } from "../utils/feedSlice";
 
 const NabBar = () => {
   const user = useSelector((store) => store.user);
@@ -19,6 +20,8 @@ const NabBar = () => {
       );
 
       dispatch(removeUser());
+      dispatch(removeFeed());
+
       navigate("/login");
     } catch (error) {
       console.error(error);

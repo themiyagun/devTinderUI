@@ -7,12 +7,17 @@ const UserCard = ({ user }) => {
         <img src={user.photoUrl} alt="Shoes" />
       </figure>
       <div className="card-body">
-        <h2 className="card-title">{user.firstName}</h2>
-        <div className="card-actions justify-center">
-          <p>{user.age}</p>
-          <p>{user.gender}</p>
-          <p>{user.about}</p>
+        <h2 className="card-title">
+          {user.firstName} {user.lastName}
+        </h2>
+        <div className="card-actions ">
+          <h5>{user.about}</h5>
         </div>
+        <div>Age :{user.age}</div>
+        <h4>Skills :</h4>
+        {user.skills.map((skill, index) => (
+          <p key={index}> - {skill}</p>
+        ))}
         <div className="flex justify-center">
           <button className="btn btn-primary">Interested</button>
           <button className="btn bg-red-400">Ignore</button>

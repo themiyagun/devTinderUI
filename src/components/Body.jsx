@@ -32,7 +32,7 @@ function Body() {
     fetchUser();
   }, []);
   return (
-    <div>
+    <div className="">
       <NabBar />
 
       <Outlet />
