@@ -14,6 +14,7 @@ const EditProfile = ({ user }) => {
   const [photoUrl, setPhotoUrl] = useState(user.photoUrl);
   const [skills, setSkills] = useState(user.skills || []);
   const [error, setError] = useState("");
+  const [showToast, setShowToast] = useState(false);
 
   const dispatch = useDispatch();
 
@@ -36,6 +37,10 @@ const EditProfile = ({ user }) => {
       console.log(res.data.data);
 
       dispatch(addUser(res?.data?.data));
+      setShowToast(true);
+      setTimeout(() => {
+        setShowToast(false);
+      }, 2000);
     } catch (error) {
       console.error("Update failed:", error.response?.data || error.message);
       setError(error.response.data);
@@ -114,6 +119,14 @@ const EditProfile = ({ user }) => {
           user={{ firstName, lastName, about, age, photoUrl, skills }}
         />
       </div>
+      {/* toast */}
+      {showToast && (
+        <div className="toast toast-top toast-end">
+          <div className="alert alert-success">
+            <span>User Update successfully.</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
