@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { BASE_URL } from "../utils/constants";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
-import { addRequests } from "../utils/requestsSlice";
+import { addRequests, removeRequests } from "../utils/requestsSlice";
 
 const Requests = () => {
   const dispatch = useDispatch();
@@ -26,8 +26,19 @@ const Requests = () => {
     fetchRequests();
   }, []);
 
-  const handleAccept = () => {};
-  const handleReject = () => {};
+  const reviewRequests = async (status, id) => {
+    try {
+      const res = await axios.post(
+        BASE_URL + "/request/review/" + status + "/" + id,
+        {},
+        { withCredentials: true },
+      );
+
+      dispatch(removeRequests(id));
+    } catch (error) {
+      console.error(error);
+    }
+  };
   if (requests === 0) return <div>No requests</div>;
 
   return (
@@ -52,10 +63,16 @@ const Requests = () => {
                 <div>{request.fromUserId.about} </div>
               </div>
               <div>
-                <button onClick={handleAccept} className="btn btn-primary">
+                <button
+                  onClick={() => reviewRequests("accepted", request._id)}
+                  className="btn btn-primary"
+                >
                   Accept
                 </button>
-                <button onClick={handleReject} className="btn btn-secondary">
+                <button
+                  onClick={() => reviewRequests("rejected", request._id)}
+                  className="btn btn-secondary"
+                >
                   Reject
                 </button>
               </div>
