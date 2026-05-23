@@ -26,11 +26,17 @@ const Feed = () => {
     getFeed();
   }, []);
 
+  if (!feeds) return;
+
+  if (feeds.length <= 0) {
+    return <div>No feeds available</div>;
+  }
+
   return (
     feeds && (
       <div>
         {feeds.map((user) => (
-          <div key={user._id}>
+          <div className="absolute" key={user._id}>
             <UserCard user={user} />
           </div>
         ))}
