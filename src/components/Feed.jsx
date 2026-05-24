@@ -35,11 +35,14 @@ const Feed = () => {
   return (
     feeds && (
       <div>
-        {feeds.map((user) => (
-          <div className="absolute" key={user._id}>
-            <UserCard user={user} />
-          </div>
-        ))}
+        {/* {feeds.map((user) => ( */}
+        <div
+          className="flex justify-center items-center min-h-screen "
+          // key={user._id}
+        >
+          <UserCard user={feeds[0]} />
+        </div>
+        {/* ))} */}
       </div>
     )
   );

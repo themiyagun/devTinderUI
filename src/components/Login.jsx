@@ -11,7 +11,7 @@ const Login = () => {
   const [error, setError] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
-  const [isLoginForm, setIsLoginForm] = useState(false);
+  const [isLoginForm, setIsLoginForm] = useState(true);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -87,7 +87,7 @@ const Login = () => {
               </>
             )}
             <legend className="fieldset-legend">User E mail</legend>
-            {emailId}
+
             <input
               type="text"
               className="input"
@@ -96,9 +96,9 @@ const Login = () => {
               onChange={(e) => setEmailId(e.target.value)}
             />
             <legend className="fieldset-legend">Password</legend>
-            {password}
+
             <input
-              type="text"
+              type="password"
               className="input"
               placeholder="Password"
               value={password}

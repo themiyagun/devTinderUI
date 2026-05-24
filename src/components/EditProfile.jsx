@@ -10,8 +10,11 @@ const EditProfile = ({ user }) => {
   const [firstName, setFirstName] = useState(user.firstName);
   const [lastName, setLastName] = useState(user.lastName);
   const [age, setAge] = useState(user.age);
-  const [about, setAbout] = useState(user.about);
-  const [photoUrl, setPhotoUrl] = useState(user.photoUrl);
+  const [gender, setGender] = useState(user.gender || "");
+  const [about, setAbout] = useState(user.about || "");
+  const [description, setDescription] = useState(user.description || "");
+  const [preferences, setPreferences] = useState(user.preferences || "");
+  const [photoUrl, setPhotoUrl] = useState(user.photoUrl || "");
   const [skills, setSkills] = useState(user.skills || []);
   const [error, setError] = useState("");
   const [showToast, setShowToast] = useState(false);
@@ -30,7 +33,17 @@ const EditProfile = ({ user }) => {
     try {
       const res = await axios.patch(
         BASE_URL + "/profile/edit",
-        { firstName, lastName, about, age, photoUrl, skills },
+        {
+          firstName,
+          lastName,
+          about,
+          age,
+          photoUrl,
+          skills,
+          gender,
+          description,
+          preferences,
+        },
         { withCredentials: true },
       );
 
@@ -78,29 +91,58 @@ const EditProfile = ({ user }) => {
                 value={age}
                 onChange={(e) => setAge(e.target.value)}
               />
+              <legend className="fieldset-legend">Gender</legend>
+              <select
+                className="select"
+                value={gender}
+                onChange={(e) => setGender(e.target.value)}
+              >
+                <option value="" disabled>
+                  Select Gender
+                </option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
               <legend className="fieldset-legend">About</legend>
               <input
                 type="text"
                 className="input"
-                placeholder="User Age"
+                placeholder="Who Are You"
                 value={about}
+                maxLength={100}
                 onChange={(e) => setAbout(e.target.value)}
+              />
+              <legend className="fieldset-legend">Describe Yourself</legend>
+              <textarea
+                type="text"
+                className="input"
+                placeholder="Who Are You"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+              />
+              <legend className="fieldset-legend">Preferences</legend>
+              <textarea
+                type="text"
+                className="input"
+                placeholder="What type of girl/boy you are looking for?"
+                value={preferences}
+                onChange={(e) => setPreferences(e.target.value)}
               />
               <legend className="fieldset-legend">PhotoUrl</legend>
               <input
                 type="text"
                 className="input"
-                placeholder="User Age"
+                placeholder="Image URL"
                 value={photoUrl}
                 onChange={(e) => setPhotoUrl(e.target.value)}
               />
               <legend className="fieldset-legend">Skills</legend>
+
               {skills.map((skill, index) => (
                 <div key={index}>
                   <input
                     type="text"
                     className="input"
-                    placeholder=""
                     value={skill}
                     onChange={(e) => handleSkillChange(index, e.target.value)}
                   />
